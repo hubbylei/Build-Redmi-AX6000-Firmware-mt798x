@@ -65,20 +65,6 @@ sed -i 's/;Listen = 0.0.0.0:1688/Listen = 0.0.0.0:1688/g' feeds/packages/net/vlm
 sed -i 's/ -L \[::\]:1688//g' feeds/luci/applications/luci-app-vlmcsd/root/etc/init.d/kms
 echo -e "\n#Windows 10/ Windows 11 KMS 安装激活密钥\n#Windows 10/11 Pro：W269N-WFGWX-YVC9B-4J6C9-T83GX\n#Windows 10/11 Enterprise：NPPR9-FWDCX-D2C8J-H872K-2YT43\n#Windows 10/11 Pro for Workstations：NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J\n" >> feeds/packages/net/vlmcsd/files/vlmcsd.ini
 
-# v2ray-geodata
-GEOIP_VER=$(curl -sL https://api.github.com/repos/Loyalsoldier/v2ray-rules-dat/releases/latest | jq -r .tag_name)
-GEOIP_HASH=$(curl -sL https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/${GEOIP_VER}/geoip.dat.sha256sum | awk '{print $1}')
-GEOSITE_VER=$GEOIP_VER
-GEOSITE_HASH=$(curl -sL https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/${GEOSITE_VER}/geosite.dat.sha256sum | awk '{print $1}')
-
-sed -i '/HASH:=/d' package/custom/v2ray-geodata/Makefile
-sed -i 's/https:\/\/github.com\/Loyalsoldier\/geoip/https:\/\/github.com\/Loyalsoldier\/v2ray-rules-dat/g' package/custom/v2ray-geodata/Makefile
-sed -i 's/GEOIP_VER:=.*/GEOIP_VER:='${GEOIP_VER}'/g' package/custom/v2ray-geodata/Makefile
-sed -i '/FILE:=$(GEOIP_FILE)/a\ HASH:='${GEOIP_HASH}'' package/custom/v2ray-geodata/Makefile
-sed -i 's/GEOSITE_VER:=.*/GEOSITE_VER:='${GEOSITE_VER}'/g' package/custom/v2ray-geodata/Makefile
-sed -i '/FILE:=$(GEOSITE_FILE)/a\ HASH:='${GEOSITE_HASH}'' package/custom/v2ray-geodata/Makefile
-sed -i 's/URL:=https:\/\/www.v2fly.org/URL:=https:\/\/github.com\/Loyalsoldier\/v2ray-rules-dat/g' package/custom/v2ray-geodata/Makefile
-
 # default-settings
 Build_Date=R$(date "+%y.%m.%d")
 sed -i '/exit 0/i\sed -i "s\/DISTRIB_REVISION=.*\/DISTRIB_REVISION='"'${Build_Date}'"'\/g" \/etc\/openwrt_release' package/emortal/default-settings/files/99-default-settings
