@@ -17,6 +17,8 @@ rm -rf package/custom/passwall-packages/.git*
 cp -rf package/custom/passwall-packages/* package/custom/
 cp -rf package/custom/openwrt-cdnspeedtest/cdnspeedtest package/custom/
 cp -rf tmp/packages/lang/rust feeds/packages/lang/
+rm -rf feeds/packages/lang/node*
+cp -rf tmp/packages/lang/node* feeds/packages/lang/
 rm -rf package/custom/openwrt-passwall
 rm -rf package/custom/passwall-packages
 rm -rf package/custom/openwrt-cdnspeedtest
